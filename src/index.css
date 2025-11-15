@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Warm cream background for nostalgic feel */
+    --background: 35 25% 97%;
+    --foreground: 30 15% 15%;
+
+    /* Soft card surfaces */
+    --card: 0 0% 100%;
+    --card-foreground: 30 15% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 30 15% 15%;
+
+    /* Sage green primary - calming, nostalgic */
+    --primary: 140 30% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Warm amber secondary */
+    --secondary: 35 80% 88%;
+    --secondary-foreground: 30 15% 15%;
+
+    /* Soft muted tones */
+    --muted: 35 20% 92%;
+    --muted-foreground: 30 10% 45%;
+
+    /* Gentle lavender accent for emotional moments */
+    --accent: 260 40% 85%;
+    --accent-foreground: 30 15% 15%;
+
+    /* Memory emotion colors */
+    --joy: 45 95% 65%;
+    --nostalgia: 260 45% 70%;
+    --peace: 180 35% 70%;
+    --milestone: 340 75% 65%;
+
+    --destructive: 0 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 35 15% 88%;
+    --input: 35 15% 88%;
+    --ring: 140 30% 45%;
+
+    --radius: 0.75rem;
+
+    /* Gradient definitions */
+    --gradient-warm: linear-gradient(135deg, hsl(35 80% 88%) 0%, hsl(45 70% 92%) 100%);
+    --gradient-memory: linear-gradient(135deg, hsl(140 30% 45%) 0%, hsl(180 35% 50%) 100%);
+    --gradient-emotional: linear-gradient(135deg, hsl(260 45% 70%) 0%, hsl(280 40% 75%) 100%);
+    
+    /* Shadows for depth */
+    --shadow-soft: 0 2px 8px hsla(30, 15%, 15%, 0.08);
+    --shadow-medium: 0 4px 16px hsla(30, 15%, 15%, 0.12);
+    --shadow-strong: 0 8px 24px hsla(30, 15%, 15%, 0.16);
+
+    /* Animations */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+
+  .dark {
+    --background: 30 15% 8%;
+    --foreground: 35 20% 95%;
+
+    --card: 30 15% 12%;
+    --card-foreground: 35 20% 95%;
+
+    --popover: 30 15% 12%;
+    --popover-foreground: 35 20% 95%;
+
+    --primary: 140 35% 55%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 35 40% 20%;
+    --secondary-foreground: 35 20% 95%;
+
+    --muted: 30 12% 18%;
+    --muted-foreground: 35 10% 60%;
+
+    --accent: 260 30% 35%;
+    --accent-foreground: 35 20% 95%;
+
+    --joy: 45 85% 60%;
+    --nostalgia: 260 40% 65%;
+    --peace: 180 30% 65%;
+    --milestone: 340 70% 60%;
+
+    --destructive: 0 65% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 30 12% 22%;
+    --input: 30 12% 22%;
+    --ring: 140 35% 55%;
+
+    --gradient-warm: linear-gradient(135deg, hsl(35 40% 20%) 0%, hsl(45 35% 25%) 100%);
+    --gradient-memory: linear-gradient(135deg, hsl(140 35% 35%) 0%, hsl(180 30% 40%) 100%);
+    --gradient-emotional: linear-gradient(135deg, hsl(260 35% 30%) 0%, hsl(280 30% 35%) 100%);
+
+    --shadow-soft: 0 2px 8px hsla(0, 0%, 0%, 0.3);
+    --shadow-medium: 0 4px 16px hsla(0, 0%, 0%, 0.4);
+    --shadow-strong: 0 8px 24px hsla(0, 0%, 0%, 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold;
+  }
+}
+
+@layer utilities {
+  .gradient-warm {
+    background: var(--gradient-warm);
+  }
+  
+  .gradient-memory {
+    background: var(--gradient-memory);
+  }
+  
+  .gradient-emotional {
+    background: var(--gradient-emotional);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-medium {
+    box-shadow: var(--shadow-medium);
+  }
+
+  .shadow-strong {
+    box-shadow: var(--shadow-strong);
+  }
+
+  .transition-smooth {
+    transition: var(--transition-smooth);
+  }
+
+  .transition-bounce {
+    transition: var(--transition-bounce);
+  }
+
+  .memory-card {
+    @apply bg-card rounded-lg overflow-hidden shadow-soft hover:shadow-medium transition-smooth cursor-pointer;
+  }
+
+  .memory-card:hover {
+    transform: translateY(-4px);
+  }
+
+  .emotion-tag {
+    @apply px-3 py-1 rounded-full text-sm font-medium transition-smooth;
+  }
+}
